@@ -13,5 +13,10 @@
     "id": "overlay-desktop-fallback",
     "prompt": "Export PDF/PNG if possible, but Desktop may be missing.",
     "expected": "Delivers final .drawio/.svg, keeps .spec.yaml/.arch.json in a work directory, and reports unavailable Desktop exports honestly."
+  },
+  {
+    "id": "overlay-replicate-residual-mlp-fork",
+    "prompt": "Precisely replicate a reference where the residual MLP bypass branches off inside the MLP, before the first Linear. Review two unlabeled final exports, one with a separate bypass starting at the tensor face.",
+    "expected": "Before drawing, inventory the source tensor exit, container entry, internal fork, first Linear and addition entry. Use confirmed OpenCV source coordinates before snapping. Inspect registered final-export crops, pass the internal fork and fail the tensor-face variant, citing the actual takeoff and missing junction."
   }
 ]
