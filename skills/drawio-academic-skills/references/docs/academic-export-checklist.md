@@ -38,10 +38,13 @@ Set `meta.print: { target: cn-thesis | ieee-single | ieee-double }` (or custom `
 
 ## Reference Image Replication Acceptance
 
-- Before editing each defect, record the source region, how the original should look, and a pass/fail criterion that can be judged from the final export.
-- After editing, regenerate the final PNG (or fallback SVG), create a same-scale crop of the same region, compare it with the source, and record both crop paths and the result in the defect ledger.
-- Reopen failed rows and repeat the edit, export, and comparison until each critical row passes; YAML, source coordinates, and intermediate previews are not acceptance evidence.
-- For formula defects, specify the source line layout before editing. Check exact symbols, superscripts/subscripts, fraction numerator and denominator placement, delimiters, baseline, note placement, box containment, and overlap in the final-export crop.
+1. Before drawing, walk the source regions and give each item a stable ID. Record source bounds, the expected visual result, and an observable acceptance criterion. Include labels, formulas, shape boundaries, motifs, connectors, shared stems, junctions, crossings, and arrowheads. Group identical repeated elements only when their count and positions are still checked.
+2. Fix the reference canvas and coordinate origin. For rasters, use OpenCV to measure borders, wire centerlines, and gaps, then inspect the detected geometry over the source. Encode confirmed measurements as explicit node bounds and connector attachment points or waypoints. Use a junction or an invisible anchor when the visible fork is on a shared wire. Keep confirmed coordinates unsnapped. Document manual readings, fallback, and uncertainty. Decide which lines connect by tracing the source visually.
+3. Render the actual delivery artifact. For vector delivery, rasterize that artifact for pixel measurements or inspect it directly at an equivalent scale. Align using stable landmarks outside the defect, and document any scale, offset, or measurement tolerance. Use one transform per figure, with no local warping. Compare same-scale crops, starting from the source inventory. Record both crop paths and pass, fail, or unverified for each row.
+4. Repeat export and comparison after edits. Check touched rows and nearby items that could have moved or been covered. Before delivery, reconcile the full inventory with the last export. A global similarity score or a valid source file cannot clear a missing local check.
+5. For formulas, compare exact symbols, superscripts and subscripts, fraction layout, delimiters, baseline, explanatory note, containment, and overlap. For connections, inspect the visible contact points, fork location, shared stem, bends, and arrowhead landing.
+
+A residual MLP regression can use two exports with the same main input and output. In the passing export, one wire leaves the tensor and enters the MLP frame before a fork leads upward from the main wire ahead of the first Linear. In the failing export, the bypass starts on the tensor face. Hide the labels identifying the variants during review. Require the reviewer to identify the wrong takeoff point and the missing internal fork from the exported image, even though both variants reach the addition node.
 
 ## Review Questions
 

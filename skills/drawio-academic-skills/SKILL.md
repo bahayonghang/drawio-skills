@@ -129,11 +129,13 @@ Figure-type patterns: `references/docs/academic-figure-playbook.md`.
 - For image/SVG replication, preserve text boxes, captions, legends, formulas, edge labels, baseline/offset, font family/size/italic state, alignment, and spacing when visible; use explicit `bounds` for standalone text/formula blocks and `labelOffset` for connector labels off the line.
 - Keep regenerated files on the same basename for round-trippable artifacts and sidecars.
 
-### Replication defect acceptance loop
+### Reference replication acceptance
 
-For every mismatch in a raster or SVG reference replication, add a defect-ledger row **before editing**. Name the source region, describe concretely how it should look in the original, and define a pass/fail criterion that can be judged from the final export. After editing, regenerate the final PNG (or fallback SVG), make a same-scale crop of that exact region, compare it with the source, and record both crop paths and the result. Reopen failed rows and repeat the edit-export-compare cycle until every critical criterion passes. Source code, YAML coordinates, and intermediate previews do not count as final-export evidence.
+Before drawing, inventory the original by region. Record every text block, formula, shape, repeated motif, and connector. Give junctions, endpoints, waypoints, and arrow directions explicit entries or references. For each row, record how the original should look and what must pass in the final export. Follow the [reference image checklist](references/docs/academic-export-checklist.md#reference-image-replication-acceptance).
 
-For formula rows, state the source line layout first; then check the final-export crop for symbols, superscripts/subscripts, fraction numerator and denominator placement, delimiters, baseline, explanatory note, box containment, and overlap.
+For precise raster replication, use OpenCV measurements in source coordinates for visible boundaries and line centerlines. Check the detections against the source and use the measured coordinates ahead of grid snapping, auto layout, or style defaults. Read the source visually to establish topology, lettering, and ambiguous connections. For vector references, prefer native geometry when available. Record manual measurements and their uncertainty when OpenCV is unavailable or a detection is ambiguous.
+
+After every edit, regenerate the actual delivery artifact. Compare registered, same-scale crops against the source, following the inventory from source to export so omissions are visible. Record the source and export crop paths and pass/fail evidence per item. Reopen failed rows, re-export, and recheck the affected and neighboring rows. An unverified critical item keeps the fidelity claim open. Source code and intermediate previews do not establish visual acceptance.
 
 ## Export Policy
 

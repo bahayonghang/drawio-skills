@@ -77,7 +77,7 @@ Step 6: Convert to Diagram
 ├── Apply selected theme
 ├── Keep `meta.replication.background` as canvas background when provided
 ├── Use `meta.canvas: WIDTHxHEIGHT` as the minimum draw.io page size when mapping reference coordinates
-├── Calculate 8px grid positions for structure
+├── Use measured source coordinates for precise replication; use the 8px grid for unmeasured or normalized layout
 ├── Preserve explicit top-left `bounds` for high-fidelity text boxes and formula annotations
 ├── Size each text box just wider than its content, not the full source region, so it stays an independent movable element (see ../docs/design-system/tokens.md § Text & Label Styling)
 ├── Apply `labelOffset` so connector labels sit 12-20px off the line by default
