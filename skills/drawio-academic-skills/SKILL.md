@@ -135,6 +135,16 @@ Before drawing, inventory the original by region. Record every text block, formu
 
 For precise raster replication, use OpenCV measurements in source coordinates for visible boundaries and line centerlines. Check the detections against the source and use the measured coordinates ahead of grid snapping, auto layout, or style defaults. Read the source visually to establish topology, lettering, and ambiguous connections. For vector references, prefer native geometry when available. Record manual measurements and their uncertainty when OpenCV is unavailable or a detection is ambiguous.
 
+Before assembling a dense figure, render a representative sample with the delivery renderer. Calibrate each distinct text class, a complete connector with its endpoints, and one of each repeated compound shape. Sample each material face at multiple clean points before choosing its fill. Base acceptance on observed source geometry and appearance, including any visible gap at arrow landings. Record unresolved features before copying the samples across the page.
+
+Before committing to a sample, check a second instance that was kept out of calibration, when the reference permits. Inspect preflight exports and close known sample defects before drawing the full page. Record individual gridline offsets for nonuniform grids, and verify that the renderer actually draws the selected font style. Use the same observed measurements and fixed thresholds in the source, preflight and full export.
+
+For formulas with superscripts, fit the main glyph and script as separate typographic elements when shared settings fail. For compound shapes, inspect the complete exemplar with labels, face colors, and projected lines present together. The [specialized acceptance checks](references/docs/academic-export-checklist.md#specialized-type-fill-and-compound-shape-checks) cover font fallback, clean face-interior sampling, and face-specific line treatment.
+
+Keep the reference crops, acceptance tolerances, and first full export fixed across revisions. Work through the failing rows on each full export, and recheck nearby and previously passing regions. Use local evidence to clear each row, including clean fill samples, ink profiles, or measured line cross-sections.
+
+Include dimension captions and axis labels in typography preflight. Freeze measured styles only after the delivery renderer reproduces the individual labels and the complete representative compound shape within the recorded tolerances. Resolve failing sample rows before assembling the first full export where the source supports a correction.
+
 After every edit, regenerate the actual delivery artifact. Compare registered, same-scale crops against the source, following the inventory from source to export so omissions are visible. Record the source and export crop paths and pass/fail evidence per item. Reopen failed rows, re-export, and recheck the affected and neighboring rows. An unverified critical item keeps the fidelity claim open. Source code and intermediate previews do not establish visual acceptance.
 
 ## Export Policy

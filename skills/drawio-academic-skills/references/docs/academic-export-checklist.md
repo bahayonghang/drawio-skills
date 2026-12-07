@@ -44,6 +44,43 @@ Set `meta.print: { target: cn-thesis | ieee-single | ieee-double }` (or custom `
 4. Repeat export and comparison after edits. Check touched rows and nearby items that could have moved or been covered. Before delivery, reconcile the full inventory with the last export. A global similarity score or a valid source file cannot clear a missing local check.
 5. For formulas, compare exact symbols, superscripts and subscripts, fraction layout, delimiters, baseline, explanatory note, containment, and overlap. For connections, inspect the visible contact points, fork location, shared stem, bends, and arrowhead landing.
 
+### Calibrate samples before full assembly
+
+| Feature | Source record | Sample export check |
+| --- | --- | --- |
+| Connector | Record the start, bends, fork, arrow tip, target border, and signed gap along the last segment. Mark the source gap unverified if the tip and stroke cannot be distinguished. | Measure the same landmarks and gap. Preserve the observed contact or gap. Use a tolerance tied to resolution and antialiasing, and state it in the ledger. |
+| Type | Group repeated labels by script, role, weight, and math style. Record line count, ink bounds, baseline or an observable baseline proxy, and apparent weight. | Try representative CJK, Latin, mixed, and math headings or labels using the delivery renderer. Record resolved font choices and compare ink dimensions, placement, and weight before reuse. A raster match alone does not identify the source font. |
+| Fill | Sample clean patches across each flat region or face, including both ends and the center. Keep samples away from strokes, grids, and lettering. | Use a flat fill when distributed samples support it. Use a vector gradient when clean samples show a coherent trend, then check held-out patches. Record corner and face contrast separately. |
+| Compound shape | List each visible face, its corners and color, the line count and spacing in each direction, and how the grids meet at shared edges. Check distinct motifs separately, including concatenated blocks. | Export one instance before repeating it. Inspect all visible faces and seams at source scale or magnified at the same scale. Reuse the calibrated prototype and still check each instance in the final export. |
+
+### Confirm sample settings before reuse
+
+1. Lock the renderer, scale, reference crops, and landmark definitions before comparing candidates. Check that the rendered glyphs have the expected serif form, weight and italic treatment. Compare a second string per reusable font class where possible. Group labels only when the same settings work for both. Otherwise record separate styles. Inspect final glyph silhouettes for weight, clipping, and horizontal or vertical displacement, even if an aggregate score improves.
+2. Record gridline positions relative to each face and the projected lines on its adjoining faces. For composite tensors, measure each seam and its top-face continuation explicitly. Check the sample export at the same scale and measure line placement as well as line count. Preserve irregular spacing when confirmed by the reference.
+3. Compare arrow tips in the rendered sample against the source using the same tip and border definitions. Adjust the vector endpoint based on where the renderer places the visible tip. Check both centerline gap and flank placement if the arrow shape is visible. Freeze sampled palettes using separate check patches, covering every distinct face and box style.
+4. Retain the source crops, sample settings and pass, fail or unverified status. If a sample remains unresolved, keep that limitation open on the final ledger. Freeze the first full export after preflight and compare it before making full-figure revisions.
+
+### Specialized type, fill, and compound shape checks
+
+- Record the actual available font family before rendering. For mixed text and math, inspect the body and script independently. Measure ink bounds on source crops isolated from borders and grid lines. Fit size and weight to the body, then fit script size, vertical offset and spacing. Keep full expressions as editable text where the delivery format supports it. Compare body and script bounding boxes and ink coverage on delivery renders. A matching bounding box alone leaves glyph shape and weight open.
+- Treat each visible face and material segment as its own color sample region. Use polygon interiors and exclude labels, intersections and projected grid lines from both calibration and validation patches. Reserve separate patches before fitting flat colors or gradients. Inspect residuals across the face and introduce a gradient only when multiple clean samples support a spatial trend. Flag patches that land on strokes in either image and record why a replacement was used.
+- Check a compound prototype with every seam, face color and label in place. Measure front-to-back projection, front and side boundaries, seam continuation on the top face, and intersections with the shared edges. Sample grid lines against the local face fill to match their contrast. Distinguish seams, outlines and ordinary grid lines. Verify both the assembled prototype and the corresponding crop in the first full export, including the most complex composite shape.
+
+### Repeat verification on the complete export
+
+1. Give each open issue a source crop, measurable criterion, affected regions, current result and proposed change. Set the tolerance before the comparison and retain it across revisions. Record resolved font names, and consider registered ink profiles or contours when labels share a bounding box but have different strokes.
+2. Extract clean face samples separately from edge profiles. Fit a projected edge using multiple cross-sections and compare its endpoints and centerline in the rendered crop. Use the original and rendered images at the same scale. If independent interior patches disagree, inspect whether a line crosses the patch or whether the source needs a spatial fill model.
+3. After a revision, retain its complete rendered artifact, recompute the affected rows and recheck previously passing groups. Compare per-region errors alongside qualitative checks. A lower full-image score cannot clear an individual failing row.
+4. Repeat while a remaining difference has a concrete correction. Keep the first full export and its result separate from the final passing revision. If source resolution or font availability prevents an open row from being established, document the observed limit and leave the row unverified.
+
+### Preflight before the first complete export
+
+- Treat dimension strings, variable labels, and captions as separate text roles. Measure rendered bounds and ink on the same-size sample, including at least one repeat at its actual destination. Check width, height, baseline and stroke weight. Apply a local correction where a repeated setting fails. Inspect the formula's symbols and weight separately from its bounds.
+- Render the highest-risk assembled sample with text, fills, grid intersections and strokes. Check both clean face colors and line cross-sections on the same exported sample. Correct the source settings and re-render that sample before copying them into the full page. Carry unresolved rows forward with evidence.
+- Freeze and retain the first full export after sample calibration. When evaluating whether the procedure transfers, use a different reference with thresholds set before full export. Reuse the verification method and recompute the reference-specific geometry, palette and label settings.
+
+When evaluating first-pass performance, keep the first complete export and its ledger. Calibration samples precede that export. Label subsequent full renders as revisions and retain the original result for comparison.
+
 A residual MLP regression can use two exports with the same main input and output. In the passing export, one wire leaves the tensor and enters the MLP frame before a fork leads upward from the main wire ahead of the first Linear. In the failing export, the bypass starts on the tensor face. Hide the labels identifying the variants during review. Require the reviewer to identify the wrong takeoff point and the missing internal fork from the exported image, even though both variants reach the addition node.
 
 ## Review Questions
