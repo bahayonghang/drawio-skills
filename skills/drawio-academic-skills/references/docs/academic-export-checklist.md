@@ -36,6 +36,13 @@ Labels print at `fontSize x print-width-pt / canvas-width-px` pt when the figure
 
 Set `meta.print: { target: cn-thesis | ieee-single | ieee-double }` (or custom `widthPt`/`minPt`) so the validator checks the figure; without it, only canvases wider than 1500px are checked against the IEEE single-column floor. Design the canvas for the target width instead of scaling down a wide drawing.
 
+## Reference Image Replication Acceptance
+
+- Before editing each defect, record the source region, how the original should look, and a pass/fail criterion that can be judged from the final export.
+- After editing, regenerate the final PNG (or fallback SVG), create a same-scale crop of the same region, compare it with the source, and record both crop paths and the result in the defect ledger.
+- Reopen failed rows and repeat the edit, export, and comparison until each critical row passes; YAML, source coordinates, and intermediate previews are not acceptance evidence.
+- For formula defects, specify the source line layout before editing. Check exact symbols, superscripts/subscripts, fraction numerator and denominator placement, delimiters, baseline, note placement, box containment, and overlap in the final-export crop.
+
 ## Review Questions
 
 - Is the figure still readable when inserted into an A4 thesis or paper page at normal zoom?

@@ -1,6 +1,6 @@
 ---
 name: drawio-academic-skills
-version: "2.8.0"
+version: "2.8.1"
 description: "Publication-figure overlay for draw.io. Use instead of drawio whenever the diagram is for a paper, thesis, dissertation, journal, conference, IEEE/ACM submission, manuscript, camera-ready, Word/LaTeX figure, or other publication. Applies venue, figure-type, color, caption/legend, formula, and paper-readability gates for architecture, workflow, roadmap, network-topology, and replicated paper figures."
 license: MIT
 homepage: https://github.com/bahayonghang/drawio-skills
@@ -128,6 +128,12 @@ Figure-type patterns: `references/docs/academic-figure-playbook.md`.
 - Edit the `.spec.yaml` sidecar first; if only `.drawio` exists, import via the base CLI (`--input-format drawio --export-spec`).
 - For image/SVG replication, preserve text boxes, captions, legends, formulas, edge labels, baseline/offset, font family/size/italic state, alignment, and spacing when visible; use explicit `bounds` for standalone text/formula blocks and `labelOffset` for connector labels off the line.
 - Keep regenerated files on the same basename for round-trippable artifacts and sidecars.
+
+### Replication defect acceptance loop
+
+For every mismatch in a raster or SVG reference replication, add a defect-ledger row **before editing**. Name the source region, describe concretely how it should look in the original, and define a pass/fail criterion that can be judged from the final export. After editing, regenerate the final PNG (or fallback SVG), make a same-scale crop of that exact region, compare it with the source, and record both crop paths and the result. Reopen failed rows and repeat the edit-export-compare cycle until every critical criterion passes. Source code, YAML coordinates, and intermediate previews do not count as final-export evidence.
+
+For formula rows, state the source line layout first; then check the final-export crop for symbols, superscripts/subscripts, fraction numerator and denominator placement, delimiters, baseline, explanatory note, box containment, and overlap.
 
 ## Export Policy
 

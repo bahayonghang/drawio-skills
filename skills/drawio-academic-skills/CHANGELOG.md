@@ -1,5 +1,9 @@
 # Changelog — drawio academic skills overlay
 
+## 2.8.1 (2026-12-07)
+
+- **Replication defect acceptance loop**: each discrepancy now has a source-region appearance criterion, same-scale final-export crop comparison, and recorded pass/fail result; formula defects include a dedicated layout checklist.
+
 ## 2.8.0 (2026-08-24)
 
 ### Raster audit gate

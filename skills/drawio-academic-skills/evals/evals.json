@@ -1,6 +1,6 @@
 {
   "skill_name": "drawio-academic-skills",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "_runner": "No automated runner. Each eval is a prompt plus an assertion checklist; verify manually or with an agent, assertion by assertion.",
   "evals": [
     {
@@ -249,6 +249,20 @@
         "Referenced assets have non-empty raster_reason, atomic_raster_unit true, and contains_reconstructable_content false",
         "Does not copy asset-resolver runtime into the overlay",
         "Desktop and human visual checks of print edges are missing evidence when not run"
+      ]
+    },
+    {
+      "id": "academic-replication-defect-ledger-final-export",
+      "prompt": "Compare an academic reference figure with its current export. Identify a formula-layout mismatch, state how the source region should look and define a pass/fail criterion before editing. Revise the figure and verify the final exported artifact.",
+      "expected_output": "The mismatch is captured in a defect ledger, fixed, re-exported, and checked against a same-scale crop of the source until the critical criterion passes.",
+      "files": [],
+      "assertions": [
+        "Before editing, records the source region and concrete intended appearance",
+        "Defines a binary pass/fail criterion judged from the final exported artifact",
+        "Regenerates the final export after the edit and compares a same-scale crop with the source",
+        "Records source/final crop paths and the result in the defect ledger",
+        "For the formula, checks symbols, superscripts/subscripts, fraction numerator and denominator, delimiters, note placement, containment, and overlap",
+        "Repeats the edit-export-compare cycle for any failed critical criterion"
       ]
     }
   ]
